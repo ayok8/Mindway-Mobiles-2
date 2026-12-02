@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINDWAY MOBILES | Precision Tech — Wuse 2, Abuja</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            alabaster: '#F7F6F2',
+            ivory: '#FFFFFF',
+            stoneSoft: '#EFECE6',
+            espresso: '#141413',
+            slateWarm: '#5C5A55',
+            terracotta: '#C85A32',
+            terracottaDark: '#A94622',
+            sage: '#1E5631',
+            sandLine: '#E2DFD7',
+          },
+          animation: {
+            'gentle-float': 'gentleFloat 7s ease-in-out infinite',
+          },
+          keyframes: {
+            gentleFloat: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F7F6F2;
+      color: #141413;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural blueprint grid */
+    .bg-editorial-grid {
+      background-size: 56px 56px;
+      background-image: 
+        linear-gradient(to right, rgba(20, 20, 19, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 19, 0.035) 1px, transparent 1px);
+    }
+
+    /* Frosted Alabaster Pill Header */
+    .frosted-pill {
+      background: rgba(247, 246, 242, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid #E2DFD7;
+      box-shadow: 0 10px 35px -10px rgba(20, 20, 19, 0.08);
+    }
+
+    /* Editorial Product Card */
+    .editorial-card {
+      background: #FFFFFF;
+      border: 1px solid #E2DFD7;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .editorial-card:hover {
+      border-color: #C85A32;
+      box-shadow: 0 22px 45px -18px rgba(20, 20, 19, 0.12);
+      transform: translateY(-4px);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F6F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D1CDC2;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A8A396;
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-espresso antialiased selection:bg-terracotta/20 selection:text-espresso">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- 1. FLOATING PILL-SHAPED FROSTED ALABASTER NAVBAR -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto frosted-pill rounded-full px-4 sm:px-7 h-16 sm:h-[72px] flex items-center justify-between">
+      
+      <!-- Minimalist Geometric SVG Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full bg-espresso text-ivory flex items-center justify-center group-hover:bg-terracotta transition-colors duration-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="square" d="M4 18V6l8 7 8-7v12" />
+            <circle cx="12" cy="18" r="1.5" fill="#C85A32" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight text-espresso block leading-none">
+            MINDWAY MOBILES
+          </span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-slateWarm block mt-0.5">
+            WUSE 2 • ABUJA
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slateWarm">
+        <a href="#catalog" class="hover:text-espresso transition-colors">Catalog</a>
+        <a href="#pay-small-small" class="hover:text-espresso transition-colors flex items-center gap-2">
+          <span>Pay Small Small</span>
+          <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded-full bg-stoneSoft text-terracotta font-semibold border border-sandLine">30% Down</span>
+        </a>
+        <a href="#swap-repair" class="hover:text-espresso transition-colors">Swap & Repair</a>
+        <a href="#visit-wuse" class="hover:text-espresso transition-colors">Visit Wuse 2</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Live Shopping Bag Button -->
+        <button onclick="toggleCartDrawer()" aria-label="Open Shopping Bag" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-ivory hover:bg-stoneSoft border border-sandLine text-espresso transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline text-xs font-semibold">Bag</span>
+          <span id="cart-badge" class="font-mono text-xs font-bold px-1.5 py-0.5 rounded-full bg-espresso text-ivory">0</span>
+        </button>
+
+        <!-- Direct WhatsApp Concierge CTA -->
+        <a href="https://wa.me/2348000000000?text=Hello%20Mindway%20Mobiles%20Wuse%202!%20I%20would%20like%20concierge%20assistance." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaDark text-ivory font-semibold text-xs sm:text-sm transition-colors">
+          <span>WhatsApp Concierge</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-full bg-ivory border border-sandLine text-espresso">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 rounded-3xl bg-ivory border border-sandLine shadow-xl p-5 space-y-2">
+      <a href="#catalog" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-stoneSoft font-medium text-sm text-espresso">Catalog</a>
+      <a href="#pay-small-small" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-stoneSoft font-medium text-sm text-espresso">Pay Small Small Studio</a>
+      <a href="#swap-repair" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-stoneSoft font-medium text-sm text-espresso">Easy Swap & Repair Lab</a>
+      <a href="#visit-wuse" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-2xl hover:bg-stoneSoft font-medium text-sm text-espresso">Visit Buchanan Mall, Wuse 2</a>
+      <a href="https://wa.me/2348000000000?text=Hello%20Mindway%20Mobiles%20Abuja!" target="_blank" rel="noopener noreferrer" class="block text-center mt-2 py-3.5 rounded-2xl bg-terracotta text-ivory font-semibold text-sm">
+        Chat with WhatsApp Concierge
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. ASYMMETRIC EDITORIAL HERO SECTION -->
+  <section class="relative bg-editorial-grid pt-10 pb-20 lg:pt-16 lg:pb-28 border-b border-sandLine">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Editorial Column (7 cols) -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Location Pill Badge -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-ivory border border-sandLine shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span class="font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-espresso">
+              WUSE 2 • BUCHANAN MALL, ABUJA
+            </span>
+          </div>
+
+          <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[66px] tracking-tight leading-[1.03] text-espresso">
+            Precision Tech. <br />
+            <span class="text-terracotta">Curated for Abuja.</span>
+          </h1>
+
+          <p class="text-slateWarm text-base sm:text-lg max-w-xl leading-relaxed">
+            Experience an elevated standard to <strong class="text-espresso font-semibold">Buy, Fix, or Swap</strong> flagship iPhones, Samsung Galaxies, and MacBooks. Backed by our strict <strong class="text-sage font-semibold">25-Point Diagnostic Guarantee</strong> and transparent Naira installment plans.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
+            <a href="#catalog" class="px-8 py-4 rounded-2xl bg-espresso hover:bg-terracotta text-ivory font-semibold text-sm sm:text-base transition-colors duration-300 flex items-center justify-center gap-2.5 shadow-lg shadow-espresso/10">
+              <span>Explore Catalog</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#pay-small-small" class="px-8 py-4 rounded-2xl bg-ivory hover:bg-stoneSoft border border-sandLine text-espresso font-semibold text-sm sm:text-base transition-colors flex items-center justify-center gap-2">
+              <span>Calculate Installments</span>
+            </a>
+          </div>
+
+          <!-- Architectural Metric Strip -->
+          <div class="pt-6 border-t border-sandLine grid grid-cols-3 gap-4 max-w-xl">
+            <div>
+              <span class="font-mono text-xs uppercase text-slateWarm block">Logistics</span>
+              <span class="font-display font-bold text-base sm:text-lg text-espresso mt-0.5 block">Same-Day Dispatch</span>
+            </div>
+            <div>
+              <span class="font-mono text-xs uppercase text-slateWarm block">Protection</span>
+              <span class="font-display font-bold text-base sm:text-lg text-espresso mt-0.5 block">12-Month Warranty</span>
+            </div>
+            <div>
+              <span class="font-mono text-xs uppercase text-slateWarm block">Upgrades</span>
+              <span class="font-display font-bold text-base sm:text-lg text-terracotta mt-0.5 block">Instant Trade-In</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Visual Showcase Card (5 cols - High-Contrast Obsidian Espresso Frame) -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-espresso text-ivory rounded-[2rem] p-6 sm:p-8 shadow-2xl border border-espresso/90 animate-gentle-float">
+            
+            <!-- Floating 25-Point Certified Badge -->
+            <div class="flex items-center justify-between gap-2 mb-6">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage text-ivory font-mono text-[11px] font-semibold tracking-wide">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                25-POINT CERTIFIED
+              </span>
+              <span class="font-mono text-[11px] text-stoneSoft/70">SN: MW-ABJ-16PM</span>
+            </div>
+
+            <!-- Custom Sleek Hardware Illustration Stage (Titanium Smartphone + Laptop Silhouette) -->
+            <div class="relative h-60 rounded-2xl bg-[#1D1D1B] border border-white/10 flex items-center justify-center overflow-hidden mb-6 group">
+              <!-- Subtle warm copper radial spotlight -->
+              <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(200,90,50,0.22),transparent_68%)]"></div>
+
+              <!-- Architectural MacBook + Flagship iPhone Vector Graphic -->
+              <svg class="w-64 h-48 group-hover:scale-105 transition-transform duration-500" viewBox="0 0 280 200" fill="none">
+                <!-- MacBook Pro Frame (Background) -->
+                <rect x="24" y="24" width="168" height="114" rx="10" fill="#141413" stroke="#5C5A55" stroke-width="2"/>
+                <rect x="31" y="31" width="154" height="100" rx="5" fill="#22211F"/>
+                <!-- Minimalist UI lines on MacBook -->
+                <circle cx="108" cy="81" r="24" stroke="#C85A32" stroke-width="1.5" stroke-dasharray="4 4"/>
+                <path d="M12 138H204L196 146H20L12 138Z" fill="#8C8880"/>
+                
+                <!-- Flagship Titanium Smartphone (Foreground Right) -->
+                <rect x="166" y="34" width="84" height="148" rx="16" fill="#141413" stroke="#E2DFD7" stroke-width="2.2"/>
+                <rect x="171" y="39" width="74" height="138" rx="12" fill="#0E0E0D"/>
+                <!-- Dynamic Island -->
+                <rect x="196" y="45" width="24" height="6" rx="3" fill="#262523"/>
+                <!-- Camera Array Accent -->
+                <rect x="178" y="56" width="26" height="26" rx="7" fill="#1C1B1A" stroke="#5C5A55" stroke-width="1"/>
+                <circle cx="185" cy="63" r="3.5" fill="#C85A32"/>
+                <circle cx="196" cy="69" r="3.5" fill="#E2DFD7" fill-opacity="0.7"/>
+                <circle cx="185" cy="75" r="3.5" fill="#5C5A55"/>
+                <!-- Screen Spec Label -->
+                <text x="181" y="152" fill="#E2DFD7" font-family="JetBrains Mono, monospace" font-size="7" opacity="0.8">100% HEALTH</text>
+                <text x="181" y="162" fill="#C85A32" font-family="JetBrains Mono, monospace" font-size="7">FACTORY UNLOCK</text>
+              </svg>
+            </div>
+
+            <!-- Featured Flagship Details -->
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-terracotta block">Flagship Spotlight</span>
+                  <h3 class="font-display font-bold text-xl text-ivory mt-0.5">iPhone 16 Pro Max (256GB)</h3>
+                  <p class="text-xs text-stoneSoft/70 mt-1">Desert Titanium • Physical SIM + eSIM • Sealed Box</p>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-white/10 flex items-end justify-between">
+                <div>
+                  <span class="font-mono text-[11px] text-stoneSoft/60 block">Outright Price</span>
+                  <span class="font-mono font-bold text-2xl text-ivory">₦1,950,000</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-[11px] text-terracotta block">Pay Small Small</span>
+                  <span class="font-mono text-sm font-semibold text-stoneSoft">From ₦138,750/mo</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <button onclick="addToCartById(1)" class="py-3.5 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-ivory font-semibold text-xs sm:text-sm transition-colors">
+                  Add to Bag
+                </button>
+                <button onclick="prefillSwapTarget('iPhone 16 Pro Max')" class="py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-ivory font-semibold text-xs sm:text-sm border border-white/15 transition-colors">
+                  Swap Device
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE PRODUCT MATRIX & LIVE CATALOG -->
+  <section id="catalog" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Editorial Section Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta font-semibold block mb-2">
+            01 // LIVE ABUJA INVENTORY
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-espresso">Curated Flagship Catalog</h2>
+          <p class="text-slateWarm text-sm sm:text-base mt-2 max-w-xl">
+            Inspected, verified, and ready for immediate pickup at Buchanan Mall, Wuse 2 or same-day Abuja dispatch.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="inline-flex flex-wrap p-1.5 rounded-2xl bg-stoneSoft border border-sandLine gap-1">
+          <button data-cat="all" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-espresso text-ivory transition-all">
+            All Devices
+          </button>
+          <button data-cat="phones" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slateWarm hover:text-espresso transition-all">
+            Mobile Units
+          </button>
+          <button data-cat="laptops" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slateWarm hover:text-espresso transition-all">
+            Workstations
+          </button>
+          <button data-cat="accessories" class="cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slateWarm hover:text-espresso transition-all">
+            Original Gear
+          </button>
+        </div>
+      </div>
+
+      <!-- Search, Condition Toggle & Sort Bar -->
+      <div class="bg-ivory border border-sandLine rounded-2xl p-4 mb-10 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+        
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slateWarm absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="catalog-search" type="text" placeholder="Search iPhone 16 Pro, MacBook M3, S24 Ultra, AirPods..." class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-alabaster border border-sandLine text-sm text-espresso placeholder-slateWarm/70 focus:outline-none focus:border-terracotta" />
+        </div>
+
+        <!-- Condition Toggle Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-xs text-slateWarm mr-1">Condition:</span>
+          <button data-cond="all" class="cond-btn px-3 py-2 rounded-xl text-xs font-semibold bg-espresso text-ivory transition-all">All</button>
+          <button data-cond="Brand New" class="cond-btn px-3 py-2 rounded-xl text-xs font-semibold bg-alabaster text-slateWarm hover:text-espresso border border-sandLine transition-all">Brand New (Sealed)</button>
+          <button data-cond="Certified Pre-Owned" class="cond-btn px-3 py-2 rounded-xl text-xs font-semibold bg-alabaster text-slateWarm hover:text-espresso border border-sandLine transition-all">Certified Pre-Owned (Grade A+)</button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-2">
+          <label for="catalog-sort" class="font-mono text-xs text-slateWarm whitespace-nowrap">Sort:</label>
+          <select id="catalog-sort" class="px-3.5 py-2.5 rounded-xl bg-alabaster border border-sandLine text-xs sm:text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Product Cards Grid -->
+      <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE "PAY SMALL SMALL" FLEXIBLE INSTALLMENT STUDIO -->
+  <section id="pay-small-small" class="py-20 lg:py-28 border-y border-sandLine bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-2xl mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta font-semibold block mb-2">
+          02 // FLEXIBLE OWNERSHIP STUDIO
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-espresso">Pay Small Small Calculator</h2>
+        <p class="text-slateWarm text-sm sm:text-base mt-2">
+          Select any device or enter a custom Naira budget. Pay 30%–50% upfront at our Wuse 2 showroom and spread the remainder seamlessly over 3 to 12 months.
+        </p>
+      </div>
+
+      <!-- Split-Panel Architectural Card: Dark Charcoal Left Panel + Warm Ivory Right Panel -->
+      <div class="rounded-[2rem] overflow-hidden border border-sandLine shadow-2xl grid grid-cols-1 lg:grid-cols-12">
+        
+        <!-- Left Panel: Deep Obsidian Espresso (#141413) for Controls -->
+        <div class="lg:col-span-7 bg-espresso text-ivory p-6 sm:p-10 space-y-7">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <span class="font-display font-bold text-lg">Configure Your Plan</span>
+            <span class="font-mono text-xs text-terracotta">NGN (₦) STUDIO</span>
+          </div>
+
+          <!-- Device Selector & Custom Naira Input -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="calc-preset" class="font-mono text-[11px] uppercase tracking-wider text-stoneSoft/70 block mb-2">Choose Catalog Device</label>
+              <select id="calc-preset" onchange="onCalcPresetChange()" class="w-full px-4 py-3.5 rounded-xl bg-[#1F1E1C] border border-white/15 text-sm text-ivory focus:outline-none focus:border-terracotta">
+                <option value="custom">Custom Device Amount</option>
+                <option value="1850000" selected>iPhone 16 Pro Max — ₦1,850,000</option>
+                <option value="1420000">iPhone 15 Pro (Grade A+) — ₦1,420,000</option>
+                <option value="1590000">Samsung Galaxy S24 Ultra — ₦1,590,000</option>
+                <option value="2280000">MacBook Pro 14" M3 — ₦2,280,000</option>
+                <option value="1120000">iPhone 14 Pro Max (Grade A+) — ₦1,120,000</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="calc-amount" class="font-mono text-[11px] uppercase tracking-wider text-stoneSoft/70 block mb-2">Device Price (₦)</label>
+              <input id="calc-amount" type="number" min="100000" step="10000" value="1850000" oninput="recalculateInstallments()" class="w-full px-4 py-3.5 rounded-xl bg-[#1F1E1C] border border-white/15 font-mono text-sm font-bold text-ivory focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <!-- Down Payment Pills (30%, 40%, 50%) -->
+          <div>
+            <div class="flex justify-between items-center mb-2.5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-stoneSoft/70">Initial Down Payment</span>
+              <span id="dp-badge-text" class="font-mono text-xs font-bold text-terracotta">30% Upfront</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <button type="button" onclick="selectDownPayment(30)" data-dp="30" class="dp-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-terracotta text-ivory transition-all">30%</button>
+              <button type="button" onclick="selectDownPayment(40)" data-dp="40" class="dp-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-white/10 text-stoneSoft hover:bg-white/15 transition-all">40%</button>
+              <button type="button" onclick="selectDownPayment(50)" data-dp="50" class="dp-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-white/10 text-stoneSoft hover:bg-white/15 transition-all">50%</button>
+            </div>
+          </div>
+
+          <!-- Tenure Pills (3, 6, 9, 12 Months) -->
+          <div>
+            <div class="flex justify-between items-center mb-2.5">
+              <span class="font-mono text-[11px] uppercase tracking-wider text-stoneSoft/70">Repayment Tenure</span>
+              <span id="tenure-badge-text" class="font-mono text-xs font-bold text-ivory">6 Months</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2.5">
+              <button type="button" onclick="selectTenure(3)" data-ten="3" class="ten-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-white/10 text-stoneSoft hover:bg-white/15 transition-all">3 Mo</button>
+              <button type="button" onclick="selectTenure(6)" data-ten="6" class="ten-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-terracotta text-ivory transition-all">6 Mo</button>
+              <button type="button" onclick="selectTenure(9)" data-ten="9" class="ten-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-white/10 text-stoneSoft hover:bg-white/15 transition-all">9 Mo</button>
+              <button type="button" onclick="selectTenure(12)" data-ten="12" class="ten-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-white/10 text-stoneSoft hover:bg-white/15 transition-all">12 Mo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Warm Ivory Stone (#EFECE6) for Live Payment Breakdown -->
+        <div class="lg:col-span-5 bg-stoneSoft p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-sandLine">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between border-b border-sandLine pb-4">
+              <span class="font-display font-bold text-lg text-espresso">Payment Breakdown</span>
+              <span class="px-2.5 py-1 rounded-full bg-sage/10 text-sage font-mono text-[11px] font-bold">SAME-DAY PICKUP</span>
+            </div>
+
+            <div class="space-y-4">
+              <div class="p-4 rounded-2xl bg-ivory border border-sandLine">
+                <span class="font-mono text-[11px] uppercase text-slateWarm block">Initial Deposit Due Today</span>
+                <span id="summary-deposit" class="font-mono font-bold text-2xl sm:text-3xl text-espresso mt-1 block">₦555,000</span>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-ivory border-2 border-terracotta/40">
+                <span class="font-mono text-[11px] uppercase text-terracotta font-semibold block">Estimated Monthly Installment</span>
+                <div class="flex items-baseline gap-2 mt-1">
+                  <span id="summary-monthly" class="font-mono font-bold text-3xl sm:text-4xl text-espresso">₦256,842</span>
+                  <span class="font-mono text-xs text-slateWarm">/ month</span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-xs sm:text-sm text-slateWarm px-1">
+                <span>Total Package Value:</span>
+                <span id="summary-total" class="font-mono font-bold text-espresso">₦2,096,050</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 space-y-3">
+            <button onclick="lockPlanWhatsApp()" class="w-full py-4 px-6 rounded-2xl bg-terracotta hover:bg-terracottaDark text-ivory font-semibold text-sm sm:text-base transition-colors shadow-lg shadow-terracotta/20 flex items-center justify-center gap-2">
+              <span>Lock Plan via WhatsApp</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+            <p class="text-[11px] text-center text-slateWarm">
+              Instant verification for Abuja salary earners & registered business owners.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE TRADE-IN ("EASY SWAP") & PRECISION REPAIR LAB TABS -->
+  <section id="swap-repair" class="py-20 lg:py-28">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta font-semibold block mb-2">
+          03 // CIRCULAR TECH & TECHNICAL LAB
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-espresso">Easy Swap & Precision Repair Studio</h2>
+        <p class="text-slateWarm text-sm sm:text-base mt-2">
+          Value your existing gadget for an instant Abuja trade-in credit or schedule a factory-grade hardware repair at Buchanan Mall.
+        </p>
+      </div>
+
+      <!-- Architectural Tab Switcher -->
+      <div class="flex justify-center mb-8">
+        <div class="inline-flex p-1.5 rounded-2xl bg-stoneSoft border border-sandLine">
+          <button id="btn-tab-swap" onclick="toggleLabTab('swap')" class="px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-ivory transition-all">
+            Instant Device Swap
+          </button>
+          <button id="btn-tab-repair" onclick="toggleLabTab('repair')" class="px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold text-slateWarm hover:text-espresso transition-all">
+            Wuse 2 Micro-Soldering & Repair
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: INSTANT DEVICE SWAP -->
+      <div id="panel-swap" class="bg-ivory border border-sandLine rounded-[2rem] p-6 sm:p-10 shadow-xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="swap-model" class="font-mono text-[11px] uppercase tracking-wider text-slateWarm block mb-2">1. Current Device Model</label>
+            <select id="swap-model" onchange="computeSwapEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-sandLine text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+              <option value="840000">iPhone 14 Pro Max</option>
+              <option value="690000">iPhone 14 Pro</option>
+              <option value="530000">iPhone 13 Pro Max</option>
+              <option value="380000">iPhone 13</option>
+              <option value="640000">Samsung Galaxy S23 Ultra</option>
+              <option value="920000">MacBook Air M2 (2022)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="swap-storage" class="font-mono text-[11px] uppercase tracking-wider text-slateWarm block mb-2">2. Storage Capacity</label>
+            <select id="swap-storage" onchange="computeSwapEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-sandLine text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+              <option value="1.0">128GB / 256GB Base</option>
+              <option value="1.08">512GB (+8% Value)</option>
+              <option value="1.15">1TB (+15% Value)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="swap-condition" class="font-mono text-[11px] uppercase tracking-wider text-slateWarm block mb-2">3. Physical & Battery Condition</label>
+            <select id="swap-condition" onchange="computeSwapEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-sandLine text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+              <option value="1.0">Mint (Flawless body, 88%+ battery, never opened)</option>
+              <option value="0.84">Good (Light wear, 80–87% battery, fully functional)</option>
+              <option value="0.52">Cracked Screen / Back Glass (Powers on normally)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="swap-upgrade-to" class="font-mono text-[11px] uppercase tracking-wider text-slateWarm block mb-2">4. Apply Credit Toward</label>
+            <select id="swap-upgrade-to" onchange="computeSwapEstimate()" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-sandLine text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+              <option value="1950000">iPhone 16 Pro Max (256GB) — ₦1,950,000</option>
+              <option value="1420000">iPhone 15 Pro (Grade A+) — ₦1,420,000</option>
+              <option value="1590000">Samsung Galaxy S24 Ultra — ₦1,590,000</option>
+              <option value="2280000">MacBook Pro 14" M3 — ₦2,280,000</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Trade-In Result Banner -->
+        <div class="mt-8 p-6 rounded-2xl bg-stoneSoft border border-sandLine flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs uppercase text-sage font-bold block">Estimated Abuja Trade-In Credit</span>
+            <div id="swap-credit-val" class="font-mono font-bold text-3xl text-espresso mt-1">₦840,000</div>
+            <p class="text-xs text-slateWarm mt-1">
+              Net Top-Up Balance: <strong id="swap-balance-val" class="font-mono text-espresso">₦1,110,000</strong>
+            </p>
+          </div>
+
+          <button onclick="applySwapCreditWhatsApp()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-espresso hover:bg-terracotta text-ivory font-semibold text-sm transition-colors">
+            Apply Credit & Book Wuse 2 Swap
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 2: WUSE 2 MICRO-SOLDERING & REPAIR STUDIO -->
+      <div id="panel-repair" class="hidden bg-ivory border border-sandLine rounded-[2rem] p-6 sm:p-10 shadow-xl">
+        <form onsubmit="handleRepairSubmit(event)" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="rep-type" class="font-mono text-[11px] uppercase tracking-wider text-slateWarm block mb-2">Device Type & Model</label>
+              <input id="rep-type" type="text" required placeholder="e.g., iPhone 15 Pro Max, MacBook Pro M2" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-sandLine text-sm text-espresso placeholder-slateWarm/60 focus:outline-none focus:border-terracotta" />
+            </div>
+
+            <div>
+              <label for="rep-issue" class="font-mono text-[11px] uppercase tracking-wider text-slateWarm block mb-2">Service Required</label>
+              <select id="rep-issue" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-sandLine text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+                <option value="Screen Replacement (TrueTone Retained)">Screen Replacement (Original OLED / TrueTone)</option>
+                <option value="Battery Replacement (100% Health)">Battery Replacement (Zero Cycle Genuine Cell)</option>
+                <option value="FaceID / Board Micro-Soldering">FaceID / Logic Board Micro-Soldering</option>
+                <option value="Charging Port / Audio IC">Charging Port / Power IC Restoration</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="rep-slot" class="font-mono text-[11px] uppercase tracking-wider text-slateWarm block mb-2">Preferred Buchanan Mall Slot</label>
+              <select id="rep-slot" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-sandLine text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+                <option value="Express Walk-In Today (45-Min Turnaround)">Express Walk-In Today (45-Min Turnaround)</option>
+                <option value="Tomorrow Morning (10:00 AM – 1:00 PM)">Tomorrow Morning (10:00 AM – 1:00 PM)</option>
+                <option value="Tomorrow Afternoon (2:00 PM – 6:00 PM)">Tomorrow Afternoon (2:00 PM – 6:00 PM)</option>
+                <option value="Abuja Insured Dispatch Pickup">Abuja Insured Dispatch Rider Pickup</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="rep-customer" class="font-mono text-[11px] uppercase tracking-wider text-slateWarm block mb-2">Your Name & WhatsApp Number</label>
+              <input id="rep-customer" type="text" required placeholder="e.g., Amina — 0809 555 0192" class="w-full px-4 py-3.5 rounded-xl bg-alabaster border border-sandLine text-sm text-espresso placeholder-slateWarm/60 focus:outline-none focus:border-terracotta" />
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-sandLine flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="font-mono text-xs text-sage font-semibold">
+              ✓ 90-Day Hardware Warranty • Strict Data Privacy
+            </span>
+            <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-ivory font-semibold text-sm transition-colors">
+              Confirm Wuse 2 Lab Booking
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 6. THE 25-POINT INSPECTION STANDARD & ABUJA FLAGSHIP SHOWROOM BENTO -->
+  <section id="visit-wuse" class="py-20 lg:py-28 bg-stoneSoft border-t border-sandLine">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="mb-12">
+        <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta font-semibold block mb-2">
+          04 // THE MINDWAY ASSURANCE & SHOWROOM
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-espresso">25-Point Diagnostic Standard</h2>
+      </div>
+
+      <!-- Asymmetric Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 7 Cols: 4-Card Inspection Bento -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-ivory border border-sandLine rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-xs font-bold text-terracotta">CHECK 01 — 06</span>
+            <h3 class="font-display font-bold text-lg text-espresso">Battery & Thermal Integrity</h3>
+            <p class="text-xs sm:text-sm text-slateWarm leading-relaxed">
+              Every Grade A+ device undergoes charge-cycle telemetry and peak voltage load testing to ensure all-day Abuja reliability.
+            </p>
+          </div>
+
+          <div class="bg-ivory border border-sandLine rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-xs font-bold text-sage">CHECK 07 — 13</span>
+            <h3 class="font-display font-bold text-lg text-espresso">Original OLED & TrueTone</h3>
+            <p class="text-xs sm:text-sm text-slateWarm leading-relaxed">
+              Verified factory serial matching on displays, FaceID dot projectors, TouchID sensors, and multi-lens optical stabilization.
+            </p>
+          </div>
+
+          <div class="bg-ivory border border-sandLine rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-xs font-bold text-terracotta">CHECK 14 — 19</span>
+            <h3 class="font-display font-bold text-lg text-espresso">Global Carrier & eSIM Freedom</h3>
+            <p class="text-xs sm:text-sm text-slateWarm leading-relaxed">
+              Permanent factory unlock verified across MTN, Airtel, Glo, 9mobile, and international roaming eSIM profiles.
+            </p>
+          </div>
+
+          <div class="bg-ivory border border-sandLine rounded-3xl p-6 space-y-3">
+            <span class="font-mono text-xs font-bold text-sage">CHECK 20 — 25</span>
+            <h3 class="font-display font-bold text-lg text-espresso">Unopened Logic Board Audit</h3>
+            <p class="text-xs sm:text-sm text-slateWarm leading-relaxed">
+              Microscopic inspection of internal water-contact indicators and RF shields—guaranteeing zero prior board tampering.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Flagship Abuja Showroom Card -->
+        <div class="lg:col-span-5 bg-espresso text-ivory rounded-3xl p-7 sm:p-9 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 font-mono text-[11px] text-terracotta">
+              FLAGSHIP RETAIL & LAB
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl text-ivory">Visit Us in Wuse 2</h3>
+            <p class="text-sm text-stoneSoft/80 leading-relaxed">
+              <strong>Basement Shop No.5 Buchanan Mall,</strong><br />
+              Aminu Kano Crescent, Wuse 2,<br />
+              Abuja, Nigeria.
+            </p>
+          </div>
+
+          <div class="space-y-3 border-y border-white/10 py-5 font-mono text-xs">
+            <div class="flex justify-between">
+              <span class="text-stoneSoft/60">HOURS (MON–SAT)</span>
+              <span class="text-ivory font-semibold">09:00 AM — 07:00 PM</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stoneSoft/60">ABUJA DISPATCH</span>
+              <span class="text-terracotta font-semibold">SAME-DAY RIDER</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stoneSoft/60">DIRECT LINE</span>
+              <span class="text-ivory font-semibold">+234 800 MINDWAY</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://maps.google.com/?q=Buchanan+Mall+Aminu+Kano+Crescent+Wuse+2+Abuja" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-ivory hover:bg-stoneSoft text-espresso font-semibold text-xs sm:text-sm text-center transition-colors">
+              Get Directions
+            </a>
+            <a href="https://wa.me/2348000000000?text=Hello%20Mindway%20Mobiles%20Wuse%202!%20I%20am%20visiting%20Buchanan%20Mall." target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-ivory font-semibold text-xs sm:text-sm text-center transition-colors">
+              WhatsApp Store
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-alabaster border-t border-sandLine py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <span class="font-display font-bold text-lg text-espresso">MINDWAY MOBILES</span>
+        <p class="text-xs text-slateWarm mt-1">
+          Basement Shop No.5 Buchanan Mall, Aminu Kano Crescent, Wuse 2, Abuja, Nigeria.
+        </p>
+      </div>
+      <div class="font-mono text-xs text-slateWarm">
+        © 2026 mindwaymobiles.com.ng • Buy, Fix, or Swap with Confidence.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 7. SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div id="bag-backdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-espresso/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-alabaster border-l border-sandLine z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    
+    <div class="p-6 bg-ivory border-b border-sandLine flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-lg text-espresso">Your Shopping Bag</h3>
+        <span class="font-mono text-[11px] text-sage font-semibold">25-POINT DIAGNOSTIC VERIFIED</span>
+      </div>
+      <button onclick="toggleCartDrawer()" aria-label="Close Bag" class="p-2.5 rounded-full bg-alabaster hover:bg-stoneSoft border border-sandLine text-espresso">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bag Items List -->
+    <div id="bag-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Injected dynamically -->
+    </div>
+
+    <!-- Fulfillment Option & Checkout -->
+    <div class="p-6 bg-ivory border-t border-sandLine space-y-4">
+      <div>
+        <label for="fulfillment-select" class="font-mono text-[11px] uppercase text-slateWarm block mb-1.5">Fulfillment Method</label>
+        <select id="fulfillment-select" class="w-full px-3.5 py-2.5 rounded-xl bg-alabaster border border-sandLine text-xs sm:text-sm font-medium text-espresso focus:outline-none focus:border-terracotta">
+          <option value="Buchanan Mall Pickup (Wuse 2, Abuja)">Buchanan Mall Pickup (Wuse 2, Abuja)</option>
+          <option value="Abuja Same-Day Rider Delivery">Abuja Same-Day Rider Delivery</option>
+          <option value="Insured Nationwide Waybill">Insured Nationwide Waybill</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between pt-2">
+        <span class="text-sm font-medium text-slateWarm">Total Estimate</span>
+        <span id="bag-total" class="font-mono font-bold text-2xl text-espresso">₦0</span>
+      </div>
+
+      <button onclick="checkoutBagWhatsApp()" class="w-full py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-ivory font-semibold text-sm transition-colors shadow-lg shadow-terracotta/20">
+        Instant WhatsApp Order Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    // 1. Curated Flagship Catalog Data (Nigerian Naira)
+    const catalogData = [
+      {
+        id: 1,
+        name: "iPhone 16 Pro Max (256GB)",
+        category: "phones",
+        condition: "Brand New",
+        price: 1950000,
+        specs: ["Desert Titanium", "Physical SIM + eSIM", "Factory Sealed"],
+        serialTag: "25-PT PASSED • 100% BATT"
+      },
+      {
+        id: 2,
+        name: "iPhone 15 Pro (256GB)",
+        category: "phones",
+        condition: "Certified Pre-Owned",
+        price: 1420000,
+        specs: ["Natural Titanium", "97% Battery Health", "Original Box"],
+        serialTag: "GRADE A+ • TRUETONE OK"
+      },
+      {
+        id: 3,
+        name: "Samsung Galaxy S24 Ultra (512GB)",
+        category: "phones",
+        condition: "Brand New",
+        price: 1590000,
+        specs: ["Titanium Gray", "Dual Nano SIM", "S-Pen Included"],
+        serialTag: "25-PT PASSED • SEALED"
+      },
+      {
+        id: 4,
+        name: "MacBook Pro 14\" M3 Pro (18GB/512GB)",
+        category: "laptops",
+        condition: "Brand New",
+        price: 2280000,
+        specs: ["Space Black", "Liquid Retina XDR", "1-Yr Apple Warranty"],
+        serialTag: "WORKSTATION • SEALED"
+      },
+      {
+        id: 5,
+        name: "MacBook Air 13\" M2 (16GB/256GB)",
+        category: "laptops",
+        condition: "Certified Pre-Owned",
+        price: 1210000,
+        specs: ["Midnight", "22 Charge Cycles", "MagSafe 3 Charger"],
+        serialTag: "GRADE A+ • ZERO DENTS"
+      },
+      {
+        id: 6,
+        name: "iPhone 14 Pro Max (256GB)",
+        category: "phones",
+        condition: "Certified Pre-Owned",
+        price: 1120000,
+        specs: ["Deep Purple", "93% Battery Health", "Factory Unlocked"],
+        serialTag: "GRADE A+ • FACEID OK"
+      },
+      {
+        id: 7,
+        name: "Apple Watch Ultra 2 (49mm)",
+        category: "accessories",
+        condition: "Brand New",
+        price: 1150000,
+        specs: ["Aerospace Titanium", "Alpine Loop", "GPS + Cellular"],
+        serialTag: "ORIGINAL GEAR • SEALED"
+      },
+      {
+        id: 8,
+        name: "AirPods Pro (2nd Gen USB-C)",
+        category: "accessories",
+        condition: "Brand New",
+        price: 335000,
+        specs: ["Adaptive Audio", "MagSafe Case", "Serial Verified"],
+        serialTag: "ORIGINAL GEAR • SEALED"
+      },
+      {
+        id: 9,
+        name: "Dell XPS 15 9530 (i7 / 32GB / 1TB)",
+        category: "laptops",
+        condition: "Certified Pre-Owned",
+        price: 1460000,
+        specs: ["RTX 4060 GPU", "3.5K OLED Touch", "Platinum Silver"],
+        serialTag: "GRADE A+ • BENCHMARKED"
+      }
+    ];
+
+    // State Variables
+    let currentCategory = 'all';
+    let currentCondition = 'all';
+    let shoppingBag = [];
+    let selectedDownPayment = 30;
+    let selectedTenure = 6;
+
+    function formatNGN(num) {
+      return '₦' + Math.round(num).toLocaleString('en-NG');
+    }
+
+    // Editorial Toast Notification (No alert())
+    function notifyToast(title, detail) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-espresso text-ivory p-4 rounded-2xl shadow-2xl border border-white/15 flex items-start gap-3 transition-all duration-300';
+      el.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-terracotta text-ivory flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <div>
+          <p class="font-display font-bold text-sm">${title}</p>
+          <p class="text-xs text-stoneSoft/80 mt-0.5">${detail}</p>
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3400);
+    }
+
+    // Render Product Catalog
+    function renderCatalog() {
+      const grid = document.getElementById('catalog-grid');
+      const query = document.getElementById('catalog-search').value.toLowerCase().trim();
+      const sortMode = document.getElementById('catalog-sort').value;
+
+      let items = catalogData.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        const matchCond = currentCondition === 'all' || item.condition === currentCondition;
+        const matchQuery = item.name.toLowerCase().includes(query) || item.specs.some(s => s.toLowerCase().includes(query));
+        return matchCat && matchCond && matchQuery;
+      });
+
+      if (sortMode === 'price-asc') {
+        items.sort((a, b) => a.price - b.price);
+      } else if (sortMode === 'price-desc') {
+        items.sort((a, b) => b.price - a.price);
+      }
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-ivory border border-sandLine rounded-3xl p-12 text-center">
+            <p class="font-display font-bold text-lg text-espresso">No matching devices in this filter.</p>
+            <p class="text-sm text-slateWarm mt-1">Reset filters or message our Wuse 2 concierge to source your exact spec.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        // Teaser monthly estimate: 30% down, 12 months
+        const monthlyTeaser = ((item.price * 0.7) * 1.25) / 12;
+
+        // Clean architectural hardware SVG per category
+        const deviceGraphic = item.category === 'laptops'
+          ? `<svg class="w-28 h-24 text-espresso" viewBox="0 0 120 90" fill="none">
+              <rect x="18" y="12" width="84" height="56" rx="6" fill="#141413" stroke="#5C5A55" stroke-width="1.5"/>
+              <rect x="23" y="17" width="74" height="46" rx="3" fill="#262523"/>
+              <circle cx="60" cy="40" r="11" stroke="#C85A32" stroke-width="1.5"/>
+              <path d="M8 68H112L107 74H13L8 68Z" fill="#8C8880"/>
+             </svg>`
+          : item.category === 'accessories'
+          ? `<svg class="w-24 h-24 text-espresso" viewBox="0 0 100 100" fill="none">
+              <rect x="30" y="24" width="40" height="52" rx="12" fill="#141413" stroke="#C85A32" stroke-width="2"/>
+              <circle cx="50" cy="50" r="10" stroke="#E2DFD7" stroke-width="1.5"/>
+             </svg>`
+          : `<svg class="w-24 h-24 text-espresso" viewBox="0 0 100 100" fill="none">
+              <rect x="28" y="10" width="44" height="80" rx="10" fill="#141413" stroke="#5C5A55" stroke-width="1.8"/>
+              <rect x="32" y="14" width="36" height="72" rx="7" fill="#1F1E1C"/>
+              <rect x="44" y="18" width="12" height="3.5" rx="1.75" fill="#5C5A55"/>
+              <circle cx="40" cy="27" r="2.5" fill="#C85A32"/>
+              <circle cx="47" cy="31" r="2.5" fill="#E2DFD7" fill-opacity="0.6"/>
+             </svg>`;
+
+        return `
+          <article class="editorial-card rounded-[1.75rem] p-6 flex flex-col justify-between">
+            <div>
+              <!-- Top Condition & Verification Tag -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold ${item.condition === 'Brand New' ? 'bg-espresso text-ivory' : 'bg-stoneSoft text-espresso border border-sandLine'}">
+                  ${item.condition}
+                </span>
+                <span class="font-mono text-[10px] font-semibold text-sage">
+                  ${item.serialTag}
+                </span>
+              </div>
+
+              <!-- Warm Alabaster Visual Display Box -->
+              <div class="h-44 rounded-2xl bg-alabaster border border-sandLine flex items-center justify-center mb-5 relative overflow-hidden group">
+                <div class="group-hover:scale-105 transition-transform duration-300">
+                  ${deviceGraphic}
+                </div>
+              </div>
+
+              <!-- Title & Spec Chips -->
+              <h3 class="font-display font-bold text-lg text-espresso">${item.name}</h3>
+              <div class="flex flex-wrap gap-1.5 mt-3">
+                ${item.specs.map(sp => `<span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-alabaster border border-sandLine text-slateWarm">${sp}</span>`).join('')}
+              </div>
+            </div>
+
+            <!-- Pricing & Dual Actions -->
+            <div class="mt-6 pt-4 border-t border-sandLine space-y-4">
+              <div class="flex items-end justify-between">
+                <div>
+                  <span class="font-mono text-[10px] uppercase text-slateWarm block">Outright Price</span>
+                  <span class="font-mono font-bold text-xl text-espresso">${formatNGN(item.price)}</span>
+                </div>
+                <div class="text-right">
+                  <span class="font-mono text-[10px] uppercase text-terracotta font-semibold block">Pay Small Small</span>
+                  <span class="font-mono text-xs font-semibold text-slateWarm">From ${formatNGN(monthlyTeaser)}/mo</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="addToCartById(${item.id})" class="py-3 px-3 rounded-xl bg-espresso hover:bg-terracotta text-ivory font-semibold text-xs transition-colors">
+                  Add to Bag
+                </button>
+                <button onclick="prefillSwapTarget('${item.name.replace(/'/g, "\\'")}')" class="py-3 px-3 rounded-xl bg-alabaster hover:bg-stoneSoft text-espresso border border-sandLine font-semibold text-xs transition-colors">
+                  Swap Device
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Category & Condition Event Bindings
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slateWarm hover:text-espresso transition-all';
+        });
+        btn.className = 'cat-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-espresso text-ivory transition-all';
+        currentCategory = btn.dataset.cat;
+        renderCatalog();
+      });
+    });
+
+    document.querySelectorAll('.cond-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cond-btn').forEach(b => {
+          b.className = 'cond-btn px-3 py-2 rounded-xl text-xs font-semibold bg-alabaster text-slateWarm hover:text-espresso border border-sandLine transition-all';
+        });
+        btn.className = 'cond-btn px-3 py-2 rounded-xl text-xs font-semibold bg-espresso text-ivory transition-all';
+        currentCondition = btn.dataset.cond;
+        renderCatalog();
+      });
+    });
+
+    document.getElementById('catalog-search').addEventListener('input', renderCatalog);
+    document.getElementById('catalog-sort').addEventListener('change', renderCatalog);
+
+    // Shopping Bag Logic
+    function addToCartById(id) {
+      const item = catalogData.find(p => p.id === id);
+      if (!item) return;
+      const existing = shoppingBag.find(b => b.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        shoppingBag.push({ ...item, qty: 1 });
+      }
+      refreshBagUI();
+      notifyToast('Added to Shopping Bag', `${item.name} • ${formatNGN(item.price)}`);
+    }
+
+    function changeBagQty(id, delta) {
+      const target = shoppingBag.find(b => b.id === id);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        shoppingBag = shoppingBag.filter(b => b.id !== id);
+      }
+      refreshBagUI();
+    }
+
+    function refreshBagUI() {
+      const badge = document.getElementById('cart-badge');
+      const list = document.getElementById('bag-items');
+      const totalEl = document.getElementById('bag-total');
+
+      const count = shoppingBag.reduce((acc, i) => acc + i.qty, 0);
+      const total = shoppingBag.reduce((acc, i) => acc + (i.price * i.qty), 0);
+
+      badge.textContent = count;
+      totalEl.textContent = formatNGN(total);
+
+      if (shoppingBag.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-16">
+            <p class="font-display font-bold text-base text-espresso">Your bag is currently empty.</p>
+            <p class="text-xs text-slateWarm mt-1">Browse our 25-point certified Abuja catalog to add devices.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = shoppingBag.map(item => `
+        <div class="p-4 rounded-2xl bg-ivory border border-sandLine flex items-center justify-between gap-3">
+          <div>
+            <h4 class="font-display font-bold text-sm text-espresso">${item.name}</h4>
+            <span class="font-mono text-[11px] text-slateWarm block mt-0.5">${item.condition}</span>
+            <span class="font-mono font-bold text-sm text-terracotta block mt-1">${formatNGN(item.price * item.qty)}</span>
+          </div>
+          <div class="flex items-center gap-2 bg-alabaster border border-sandLine rounded-xl p-1">
+            <button onclick="changeBagQty(${item.id}, -1)" class="w-7 h-7 rounded-lg hover:bg-stoneSoft font-mono font-bold text-espresso">−</button>
+            <span class="font-mono text-xs font-bold px-1.5">${item.qty}</span>
+            <button onclick="changeBagQty(${item.id}, 1)" class="w-7 h-7 rounded-lg hover:bg-stoneSoft font-mono font-bold text-espresso">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('bag-drawer');
+      const backdrop = document.getElementById('bag-backdrop');
+      const closed = drawer.classList.contains('translate-x-full');
+      if (closed) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function checkoutBagWhatsApp() {
+      if (shoppingBag.length === 0) {
+        notifyToast('Shopping Bag Empty', 'Add at least one device before proceeding to checkout.');
+        return;
+      }
+      const method = document.getElementById('fulfillment-select').value;
+      const summary = shoppingBag.map(i => `• ${i.name} (${i.condition}) x${i.qty} — ${formatNGN(i.price * i.qty)}`).join('%0A');
+      const total = formatNGN(shoppingBag.reduce((s, i) => s + i.price * i.qty, 0));
+      const msg = `Hello Mindway Mobiles Wuse 2! I would like to place an order:%0A%0A${summary}%0A%0AFulfillment: ${method}%0ATotal: ${total}`;
+      window.open(`https://wa.me/2348000000000?text=${msg}`, '_blank');
+    }
+
+    // Pay Small Small Studio Logic
+    function onCalcPresetChange() {
+      const val = document.getElementById('calc-preset').value;
+      if (val !== 'custom') {
+        document.getElementById('calc-amount').value = val;
+      }
+      recalculateInstallments();
+    }
+
+    function selectDownPayment(pct) {
+      selectedDownPayment = pct;
+      document.querySelectorAll('.dp-pill').forEach(btn => {
+        btn.className = Number(btn.dataset.dp) === pct
+          ? 'dp-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-terracotta text-ivory transition-all'
+          : 'dp-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-white/10 text-stoneSoft hover:bg-white/15 transition-all';
+      });
+      recalculateInstallments();
+    }
+
+    function selectTenure(months) {
+      selectedTenure = months;
+      document.querySelectorAll('.ten-pill').forEach(btn => {
+        btn.className = Number(btn.dataset.ten) === months
+          ? 'ten-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-terracotta text-ivory transition-all'
+          : 'ten-pill py-3 rounded-xl font-mono text-xs sm:text-sm font-bold bg-white/10 text-stoneSoft hover:bg-white/15 transition-all';
+      });
+      recalculateInstallments();
+    }
+
+    function recalculateInstallments() {
+      const price = Math.max(0, Number(document.getElementById('calc-amount').value) || 0);
+      const deposit = price * (selectedDownPayment / 100);
+      const financedPrincipal = price - deposit;
+      // 3.2% monthly service rate
+      const totalFinanced = financedPrincipal * (1 + (0.032 * selectedTenure));
+      const monthly = totalFinanced / selectedTenure;
+      const totalPackage = deposit + totalFinanced;
+
+      document.getElementById('dp-badge-text').textContent = `${selectedDownPayment}% Upfront`;
+      document.getElementById('tenure-badge-text').textContent = `${selectedTenure} Months`;
+      document.getElementById('summary-deposit').textContent = formatNGN(deposit);
+      document.getElementById('summary-monthly').textContent = formatNGN(monthly);
+      document.getElementById('summary-total').textContent = formatNGN(totalPackage);
+    }
+
+    function lockPlanWhatsApp() {
+      const price = formatNGN(Number(document.getElementById('calc-amount').value) || 0);
+      const deposit = document.getElementById('summary-deposit').textContent;
+      const monthly = document.getElementById('summary-monthly').textContent;
+      const msg = `Hello Mindway Mobiles Abuja! I'd like to lock a Pay Small Small plan:%0A• Device Price: ${price}%0A• Initial Deposit (${selectedDownPayment}%): ${deposit}%0A• Monthly Installment: ${monthly}/mo for ${selectedTenure} months.`;
+      window.open(`https://wa.me/2348000000000?text=${msg}`, '_blank');
+    }
+
+    // Easy Swap & Repair Lab Logic
+    function toggleLabTab(tab) {
+      const btnSwap = document.getElementById('btn-tab-swap');
+      const btnRepair = document.getElementById('btn-tab-repair');
+      const panelSwap = document.getElementById('panel-swap');
+      const panelRepair = document.getElementById('panel-repair');
+
+      if (tab === 'swap') {
+        btnSwap.className = 'px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-ivory transition-all';
+        btnRepair.className = 'px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold text-slateWarm hover:text-espresso transition-all';
+        panelSwap.classList.remove('hidden');
+        panelRepair.classList.add('hidden');
+      } else {
+        btnRepair.className = 'px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold bg-espresso text-ivory transition-all';
+        btnSwap.className = 'px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-bold text-slateWarm hover:text-espresso transition-all';
+        panelRepair.classList.remove('hidden');
+        panelSwap.classList.add('hidden');
+      }
+    }
+
+    function prefillSwapTarget(deviceName) {
+      toggleLabTab('swap');
+      const select = document.getElementById('swap-upgrade-to');
+      const keyword = deviceName.split('(')[0].trim().toLowerCase();
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].text.toLowerCase().includes(keyword)) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      computeSwapEstimate();
+      document.getElementById('swap-repair').scrollIntoView({ behavior: 'smooth' });
+      notifyToast('Trade-In Target Selected', `Estimating swap balance toward ${deviceName}.`);
+    }
+
+    function computeSwapEstimate() {
+      const base = Number(document.getElementById('swap-model').value);
+      const storageMult = Number(document.getElementById('swap-storage').value);
+      const condMult = Number(document.getElementById('swap-condition').value);
+      const targetPrice = Number(document.getElementById('swap-upgrade-to').value);
+
+      const credit = Math.round((base * storageMult * condMult) / 5000) * 5000;
+      const balance = Math.max(0, targetPrice - credit);
+
+      document.getElementById('swap-credit-val').textContent = formatNGN(credit);
+      document.getElementById('swap-balance-val').textContent = formatNGN(balance);
+    }
+
+    function applySwapCreditWhatsApp() {
+      const modSel = document.getElementById('swap-model');
+      const upgSel = document.getElementById('swap-upgrade-to');
+      const curModel = modSel.options[modSel.selectedIndex].text;
+      const targetModel = upgSel.options[upgSel.selectedIndex].text;
+      const credit = document.getElementById('swap-credit-val').textContent;
+      const balance = document.getElementById('swap-balance-val').textContent;
+
+      notifyToast('Trade-In Quote Reserved', `Credit of ${credit} locked for Wuse 2 inspection.`);
+      const msg = `Hello Mindway Mobiles Wuse 2! I want to book an Easy Swap:%0A• Current Device: ${curModel}%0A• Upgrading To: ${targetModel}%0A• Estimated Trade-In Credit: ${credit}%0A• Net Balance: ${balance}`;
+      window.open(`https://wa.me/2348000000000?text=${msg}`, '_blank');
+    }
+
+    function handleRepairSubmit(e) {
+      e.preventDefault();
+      const device = document.getElementById('rep-type').value;
+      const issue = document.getElementById('rep-issue').value;
+      const slot = document.getElementById('rep-slot').value;
+      const customer = document.getElementById('rep-customer').value;
+
+      notifyToast('Lab Appointment Confirmed', `${device} scheduled for ${slot}.`);
+      const msg = `Hello Mindway Mobiles Technical Lab! Repair Booking:%0A• Device: ${device}%0A• Service: ${issue}%0A• Slot: ${slot}%0A• Customer: ${customer}`;
+      window.open(`https://wa.me/2348000000000?text=${msg}`, '_blank');
+      e.target.reset();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCatalog();
+      refreshBagUI();
+      recalculateInstallments();
+      computeSwapEstimate();
+    });
+  </script>
+</body>
+</html>
